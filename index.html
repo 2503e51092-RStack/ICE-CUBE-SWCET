@@ -3,63 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R&amp;D Department | UG &amp; PG Portal</title>
+  <title>ICE-CUBE | R&amp;D Cell — SWCET (Autonomous)</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; color: #1e293b; background: #f8fafc; line-height: 1.6; }
-    header { background: #0f172a; color: #fff; padding: 2.5rem 1.5rem; text-align: center; }
-    header h1 { margin: 0 0 0.5rem; font-size: 1.8rem; }
-    header p { margin: 0; color: #cbd5e1; }
-    main { max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; }
-    section { background: #fff; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    h2 { margin-top: 0; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
-    ul { padding-left: 1.25rem; }
-    a { color: #2563eb; text-decoration: none; }
+    :root {
+      --primary: #0f172a;
+      --accent: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+    header h1 { margin: 0 0 0.4rem; font-size: 2rem; }
+    header p { margin: 0.25rem auto; max-width: 720px; color: #dbeafe; }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0.75rem 1rem;
+    }
+    nav a { color: var(--primary); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card);
+      padding: 1.25rem;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .stat-card .num { font-size: 1.75rem; font-weight: 700; color: var(--accent); }
+    .stat-card .label { font-size: 0.85rem; color: var(--muted); }
+    section {
+      background: var(--card);
+      padding: 1.75rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    h2 {
+      margin-top: 0;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.45rem;
+      font-size: 1.35rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .sub-box {
+      background: #f8fafc;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .sub-box h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: var(--primary); }
+    ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .tag {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    footer { text-align: center; padding: 1.5rem; font-size: 0.9rem; color: #64748b; }
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Department of Research &amp; Development (UG / PG)</h1>
-    <p>[Your College Name] · Student Research, Projects &amp; Publications Hub</p>
+    <div class="badge">Autonomous Institution &bull; AICTE Approved &bull; Affiliated to JNTUH</div>
+    <h1>ICE-CUBE &mdash; R&amp;D Cell</h1>
+    <p><strong>Shadan Women's College of Engineering &amp; Technology (SWCET)</strong></p>
+    <p>Student Research, Innovation, Incubation &amp; Publications Portal (UG &amp; PG)</p>
   </header>
 
+  <nav>
+    <ul>
+      <li><a href="#about">About &amp; Objectives</a></li>
+      <li><a href="#departments">UG / PG Programs</a></li>
+      <li><a href="#thrust">Research Areas</a></li>
+      <li><a href="#resources">Student Resources</a></li>
+      <li><a href="#announcements">Announcements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
   <main>
-    <section>
-      <h2>Announcements</h2>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="num">169+</div>
+        <div class="label">Research Papers Published</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">47+</div>
+        <div class="label">Conferences, Books &amp; Chapters</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">₹3.2L+</div>
+        <div class="label">Research Project Grants</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">13</div>
+        <div class="label">Active MoUs</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About the R&amp;D Cell (ICE-CUBE)</h2>
+      <p>
+        Established to foster a strong research and innovation culture among students and faculty across all departments at
+        <a href="https://swcet.in/" target="_blank" rel="noopener">Shadan Women's College of Engineering &amp; Technology</a>,
+        the R&amp;D Cell supports sponsored and consultancy projects, independent departmental incubation rooms, journal publications,
+        and patent filings aligned with the <em>Make in India</em> initiative.
+      </p>
       <ul>
-        <li><strong>[Date]:</strong> UG/PG Major Project Phase-I review submissions open.</li>
-        <li><strong>[Date]:</strong> Call for student seed-grant proposals.</li>
+        <li>Support product development, testing, and interdisciplinary student projects.</li>
+        <li>Mentor UG and PG students in journal publishing, conferences, and patent filing.</li>
+        <li>Coordinate Institution's Innovation Council (IIC) and Incubation Center activities.</li>
       </ul>
     </section>
 
-    <section>
-      <h2>Research Labs &amp; Thrust Areas</h2>
-      <ul>
-        <li>AI, Machine Learning &amp; Data Science</li>
-        <li>Embedded Systems, IoT &amp; VLSI</li>
-        <li>Renewable Energy &amp; Smart Infrastructure</li>
-      </ul>
+    <section id="departments">
+      <h2>Academic Departments &amp; Programs</h2>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h3>Undergraduate (B.Tech)</h3>
+          <ul>
+            <li>Computer Science &amp; Engineering (CSE)</li>
+            <li>Artificial Intelligence &amp; Data Science (AI&amp;DS)</li>
+            <li>CSE (Artificial Intelligence &amp; Machine Learning)</li>
+            <li>CSE (Data Science)</li>
+            <li>Electronics &amp; Communication Engineering (ECE)</li>
+            <li>Electrical &amp; Electronics Engineering (EEE)</li>
+            <li>Information Technology (IT)</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h3>Postgraduate (M.Tech &amp; MBA)</h3>
+          <ul>
+            <li>M.Tech &mdash; Computer Science &amp; Engineering (CSE)</li>
+            <li>M.Tech &mdash; Computer Science (CS)</li>
+            <li>M.Tech &mdash; Digital Systems &amp; Computer Electronics (DSCE)</li>
+            <li>M.Tech &mdash; VLSI</li>
+            <li>Master of Business Administration (MBA)</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section>
+    <section id="thrust">
+      <h2>Key Research Thrust Areas</h2>
+      <p>Students can align their mini-projects, major projects, and thesis work with the following core areas:</p>
+      <div class="tags">
+        <span class="tag">Embedded Systems</span>
+        <span class="tag">Signal Processing</span>
+        <span class="tag">Image Processing</span>
+        <span class="tag">Medical Technology</span>
+        <span class="tag">Agriculture Technology</span>
+        <span class="tag">AI / ML &amp; Data Science</span>
+        <span class="tag">VLSI &amp; IoT</span>
+      </div>
+    </section>
+
+    <section id="resources">
       <h2>Student Resources &amp; Downloads</h2>
       <ul>
-        <li><a href="#">Project Synopsis &amp; Thesis Template (DOCX/LaTeX)</a></li>
-        <li><a href="#">Ethics &amp; Plagiarism Check Guidelines (PDF)</a></li>
-        <li><a href="#">Conference / Journal Funding Application Form</a></li>
+        <li><a href="#">UG / PG Major Project Synopsis &amp; Thesis Template (DOCX / LaTeX)</a></li>
+        <li><a href="#">Research Ethics &amp; Plagiarism Check Guidelines (PDF)</a></li>
+        <li><a href="#">Journal / Conference Publication &amp; Funding Request Form</a></li>
+        <li><a href="https://swcet.in/research-and-development-rd-cell/" target="_blank" rel="noopener">Official SWCET R&amp;D Cell Page</a></li>
+      </ul>
+      <p style="font-size: 0.9rem; color: var(--muted);">
+        <em>Note: Replace the <code>#</code> links above with direct links to your PDFs or Google Drive forms.</em>
+      </p>
+    </section>
+
+    <section id="announcements">
+      <h2>Announcements &amp; Deadlines</h2>
+      <ul>
+        <li><strong>[Update Date]:</strong> UG/PG Major Project Phase-I review submissions open.</li>
+        <li><strong>[Update Date]:</strong> Call for student research paper &amp; patent proposals under ICE-CUBE.</li>
+        <li><strong>[Update Date]:</strong> Upcoming IIC / Incubation Center workshop registration.</li>
       </ul>
     </section>
 
-    <section>
+    <section id="contact">
       <h2>Contact R&amp;D Cell</h2>
-      <p>Coordinator: [Your Name] · Email: <a href="mailto:rnd@college.edu">rnd@college.edu</a><br />
-      Office: [Block / Room Number] · Timings: Mon–Fri, 9:30 AM – 4:30 PM</p>
+      <p>
+        <strong>Shadan Women's College of Engineering &amp; Technology (SWCET)</strong><br />
+        6-2-980, Khairatabad, Hyderabad, Telangana &ndash; 500004<br />
+        Official Website: <a href="https://swcet.in/" target="_blank" rel="noopener">swcet.in</a><br />
+        R&amp;D Coordinator: [Your Name] &bull; Email: <a href="mailto:rnd@swcet.in">rnd@swcet.in</a>
+      </p>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 [Your College Name] — R&amp;D Department
+    &copy; 2026 ICE-CUBE R&amp;D Cell &mdash; Shadan Women's College of Engineering &amp; Technology (SWCET), Khairatabad, Hyderabad.
   </footer>
 </body>
 </html>
